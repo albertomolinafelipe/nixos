@@ -57,7 +57,10 @@ The tree is a git repo and the flake is `git+file:`, so **new files must be
 
 ## Pi agent config (`home.nix`)
 
-`home.nix` writes one thing into `~/.pi/agent` with `home.file`:
+`home.nix` manages these files in `~/.pi/agent` with `home.file`:
+
+- `themes/kanagawa.json` ← `pi/themes/kanagawa.json`. Select `kanagawa` in
+  Pi's `/settings` after rebuilding.
 
 - `ext/claude-bridge.ts` ← the `piClaudeBridgeExtension` derivation, which digs
   `pi-claude-bridge/src/index.ts` out of the `nhost-code-agent` store path by

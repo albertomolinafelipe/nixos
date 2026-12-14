@@ -54,6 +54,13 @@ in
     EDITOR = "nvim";
   };
 
+  # `gh activity` only resolves extensions under ~/.local/share/gh/extensions,
+  # not gh-* binaries on PATH, so link the Nix build there. Done by hand rather
+  # than via programs.gh.extensions because enabling programs.gh would take over
+  # the existing hand-edited ~/.config/gh/config.yml.
+  xdg.dataFile."gh/extensions/gh-activity".source =
+    "${inputs.nhost.packages.${pkgs.stdenv.hostPlatform.system}.ghactivity}/bin";
+
   home.packages = with pkgs; [
     # Internal nhost CLI
     nhostCode
@@ -81,6 +88,7 @@ in
 
     # utilities
     hyprshot
+    jq
 
     # terminal
     gcc
@@ -121,6 +129,7 @@ in
   # Referenced by subagents.defaultSubagentOnlyExtensions in
   # ~/.pi/agent/settings.json — see piClaudeBridgeExtension above.
   home.file.".pi/agent/ext/claude-bridge.ts".source = piClaudeBridgeExtension;
+  home.file.".pi/agent/themes/kanagawa.json".source = ./pi/themes/kanagawa.json;
 
 
   programs.k9s = {

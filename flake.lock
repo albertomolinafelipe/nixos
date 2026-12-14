@@ -84,11 +84,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795682429,
-        "narHash": "sha256-WvayxGGlkCRUZOgfXavLjWq9lFXP2Q9KtTTAEcOGN4c=",
+        "lastModified": 1796311222,
+        "narHash": "sha256-KRLHeUd8EM5X2RPSHnkHmrLl+0iknHL8lGs9Eb6lCp0=",
         "ref": "main",
-        "rev": "ab8bc9201535bdd0ccd0a75419fffd679c8be584",
-        "revCount": 9634,
+        "rev": "ec952b032573ab5f96b9e2e7dc0c6e98da9dd347",
+        "revCount": 9673,
         "type": "git",
         "url": "file:///home/alberto/code/nhost/main"
       },
@@ -118,11 +118,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793267429,
-        "narHash": "sha256-iiZsqoiFgu5xaQbXgR8vz/yoUcAl+/YklT3fQRQyOQQ=",
-        "ref": "refs/heads/remove-bragi-kustomize",
-        "rev": "6065f1d7b885f12662b26f6849ad834bd339539b",
-        "revCount": 4582,
+        "lastModified": 1797238870,
+        "narHash": "sha256-M7ZjnW8gwGJxgpqny8qbM1DHEWYU87ek71w8jXmNQy0=",
+        "ref": "refs/heads/main",
+        "rev": "2914cd7bb21c06e03defba9e3324138617737d9e",
+        "revCount": 4729,
         "type": "git",
         "url": "file:///home/alberto/code/be/main"
       },
@@ -181,11 +181,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1792575177,
-        "narHash": "sha256-8e5pKTKMgHf/ZoyOJRgJbLhs7qv0sU2ti5wgMKyA97k=",
+        "lastModified": 1796986198,
+        "narHash": "sha256-mLVMTqz1Crcc451XcO9FfLnlpLwPd7SBTocQ4X3YA28=",
         "owner": "nhost",
         "repo": "nhost",
-        "rev": "b8fec6d1a02cc9cdb740b6181a717921f1e61c55",
+        "rev": "539b8707ead75ea50a71d35ee7d14f84433e3772",
         "type": "github"
       },
       "original": {
