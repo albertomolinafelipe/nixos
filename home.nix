@@ -77,7 +77,8 @@ in
     spotify
     obsidian
     keepassxc
-    discord
+    # Work around intermittent corruption in incoming Discord video.
+    (discord.override { commandLineArgs = "--disable-gpu"; })
     signal-desktop
     whatsie
     calibre
