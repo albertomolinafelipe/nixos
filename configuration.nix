@@ -44,6 +44,24 @@
   services.dnsmasq = {
     enable = true;
     settings.address = "/local.nhost.run/127.0.0.1";
+    # Never forward YouTube lookups, including subdomains and HTTPS records.
+    # Google also uses googlevideo.com for some non-YouTube playback.
+    settings.local = [
+      "/youtube.com/"
+      "/youtu.be/"
+      "/youtube-nocookie.com/"
+      "/youtubekids.com/"
+      "/youtubemusic.com/"
+      "/youtubeeducation.com/"
+      "/youtubei.googleapis.com/"
+      "/youtube.googleapis.com/"
+      "/youtubeembeddedplayer.googleapis.com/"
+      "/youtube-ui.l.google.com/"
+      "/googlevideo.com/"
+      "/ytimg.com/"
+      "/yt3.ggpht.com/"
+      "/yt3.googleusercontent.com/"
+    ];
     resolveLocalQueries = true;
   };
 
@@ -91,6 +109,42 @@
     extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [];
     shell = pkgs.zsh;
+  };
+
+  systemd.services.garmin-dev = {
+    description = "Garmin dashboard dev server";
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    path = [ config.nix.package pkgs.git pkgs.gnumake ];
+    serviceConfig = {
+      User = "alberto";
+      WorkingDirectory = "/home/alberto/code/garmin";
+      ExecStart = "${pkgs.gnumake}/bin/make run";
+      Restart = "always";
+      # make run syncs Garmin data first; back off if the network isn't ready.
+      RestartSec = "60s";
+    };
+  };
+
+  systemd.timers.garmin-sync = {
+    wantedBy = [ "garmin-dev.service" ];
+    after = [ "garmin-dev.service" ];
+    # make run already syncs at startup, so delay the first scheduled pull.
+    timerConfig = {
+      OnActiveSec = "6h";
+      OnUnitActiveSec = "6h";
+    };
+  };
+
+  systemd.services.garmin-sync = {
+    description = "Sync Garmin data";
+    serviceConfig = {
+      Type = "oneshot";
+      User = "alberto";
+      WorkingDirectory = "/home/alberto/code/garmin";
+      ExecStart = "${pkgs.gnumake}/bin/make sync";
+    };
   };
 
   virtualisation.docker = {
